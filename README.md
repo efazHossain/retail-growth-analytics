@@ -1,12 +1,20 @@
 # Retail Growth Analytics
 
-[Interactive regional comparison](https://efaz-portfolio-delta.vercel.app/#projects) · [Power BI project and refresh instructions](powerbi/) · [SQL reconciliation](powerbi/reconcile.sql)
+[Interactive regional comparison](https://efaz-portfolio-delta.vercel.app/#projects) · [Download Power BI report](https://github.com/efazHossain/retail-growth-analytics/raw/refs/heads/main/powerbi/Retail_Analytics_4_Pages.zip) · [All four report pages](powerbi/) · [SQL reconciliation](powerbi/reconcile.sql)
 
 [![Validate Analytics Pipeline](https://github.com/efazHossain/retail-growth-analytics/actions/workflows/ci.yml/badge.svg)](https://github.com/efazHossain/retail-growth-analytics/actions/workflows/ci.yml)
 
 Retail Growth Analytics is a full-stack Retail Intelligence Platform built on a reproducible analytics-engineering workflow. It takes generated retail transactions through staging, marts, quality checks, SQL-style analysis, Python forecasting, and anomaly detection, then serves those trusted marts through a React application, Express API, FastAPI analytics service, and Postgres.
 
 The project answers a practical business question: how can a retail business grow revenue while protecting margin?
+
+## Power BI report
+
+[Download the offline project](https://github.com/efazHossain/retail-growth-analytics/raw/refs/heads/main/powerbi/Retail_Analytics_4_Pages.zip) · [View all four screenshots](powerbi/) · [Explore the report source](powerbi/four-page/)
+
+The report covers executive KPIs, customer retention, regional and product performance, and forecast accuracy. Extract the ZIP, open **Retail.pbip** in Power BI Desktop and select **Home → Refresh**.
+
+[![Executive overview of retail sales, margin and order trends](powerbi/screenshots/executive-overview.png)](powerbi/)
 
 ## Platform At A Glance
 

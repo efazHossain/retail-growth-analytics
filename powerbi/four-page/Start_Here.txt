@@ -1,0 +1,37 @@
+RETAIL ANALYTICS   |   OFFLINE POWER BI PROJECT
+
+1. Extract the entire ZIP to a new, short folder such as C:\Temp\Retail4.
+2. Open Retail.pbip. Keep Retail.Report and Retail.SemanticModel beside it.
+3. Select Home > Refresh. The CSV snapshots are inside the model. No GitHub
+   connection, sign-in, or folder path is needed to load the data.
+4. Use the four page tabs at the bottom. Filters are local to each page.
+   Save a separate .pbix copy after refresh if you want a single file.
+
+CHECKS WITH ALL FILTERS CLEARED
+
+Executive Overview
+13,526 orders, $4,992,744.96 sales, $1,618,850.89 profit and 32.42% margin.
+Cards reflect the selected period. The strips compare the last active month
+to the prior calendar month, even if the prior month is outside the selection.
+The region gap in percentage points compares against all regions while
+keeping other filters. Slight differences from displayed totals are rounding.
+
+Customer Analytics
+1,200 distinct buyers. 4,432 of 9,261 eligible customer-months had another
+order the following month (47.86%). This is a weighted repeat-purchase rate,
+not signup cohort retention. A return in any channel counts. The June 2025
+activity is included in sales and buyers but excluded from this rate.
+
+Product & Regional Performance
+Discounts are order averages. Gross margin is gross profit divided by sales.
+Select a category to narrow the region and discount comparisons.
+
+Forecasting & Anomalies
+Company-wide snapshot. Forecasts use a rolling six-month trend. Twelve
+backtest months from July 2024 to June 2025 have 10.65% mean absolute
+percentage error and $34,783.08 mean absolute error. The Q3 2025 estimate
+is $1,092,676.73. The alert table has 11 flagged metric-months.
+Refresh reloads simulated data and precomputed forecast and alert results.
+It does not fetch new orders or retrain the underlying forecast.
+
+Source: https://github.com/efazHossain/retail-growth-analytics/tree/main/data/marts
