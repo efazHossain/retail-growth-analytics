@@ -1,5 +1,7 @@
 # Retail Growth Analytics
 
+[Interactive regional comparison](https://efaz-portfolio-delta.vercel.app/#projects) · [Power BI project and refresh instructions](powerbi/) · [SQL reconciliation](powerbi/reconcile.sql)
+
 [![Validate Analytics Pipeline](https://github.com/efazHossain/retail-growth-analytics/actions/workflows/ci.yml/badge.svg)](https://github.com/efazHossain/retail-growth-analytics/actions/workflows/ci.yml)
 
 Retail Growth Analytics is a full-stack Retail Intelligence Platform built on a reproducible analytics-engineering workflow. It takes generated retail transactions through staging, marts, quality checks, SQL-style analysis, Python forecasting, and anomaly detection, then serves those trusted marts through a React application, Express API, FastAPI analytics service, and Postgres.
