@@ -1,0 +1,216 @@
+{
+  "name": "Retail",
+  "compatibilityLevel": 1600,
+  "model": {
+    "culture": "en-US",
+    "tables": [
+      {
+        "name": "Orders",
+        "columns": [
+          {
+            "name": "order_id",
+            "sourceColumn": "order_id",
+            "dataType": "string",
+            "summarizeBy": "none",
+            "isHidden": true
+          },
+          {
+            "name": "order_month",
+            "sourceColumn": "order_month",
+            "dataType": "string",
+            "summarizeBy": "none",
+            "isHidden": false
+          },
+          {
+            "name": "customer_id",
+            "sourceColumn": "customer_id",
+            "dataType": "string",
+            "summarizeBy": "none",
+            "isHidden": true
+          },
+          {
+            "name": "category_id",
+            "sourceColumn": "category_id",
+            "dataType": "string",
+            "summarizeBy": "none",
+            "isHidden": true
+          },
+          {
+            "name": "region",
+            "sourceColumn": "region",
+            "dataType": "string",
+            "summarizeBy": "none",
+            "isHidden": false
+          },
+          {
+            "name": "channel",
+            "sourceColumn": "channel",
+            "dataType": "string",
+            "summarizeBy": "none",
+            "isHidden": false
+          },
+          {
+            "name": "revenue",
+            "sourceColumn": "revenue",
+            "dataType": "decimal",
+            "summarizeBy": "none",
+            "isHidden": true
+          },
+          {
+            "name": "profit",
+            "sourceColumn": "profit",
+            "dataType": "decimal",
+            "summarizeBy": "none",
+            "isHidden": true
+          }
+        ],
+        "partitions": [
+          {
+            "name": "Orders",
+            "mode": "import",
+            "source": {
+              "type": "m",
+              "expression": [
+                "let",
+                "    Source = Csv.Document(Web.Contents(\"https://raw.githubusercontent.com/efazHossain/retail-growth-analytics/1f1cc550b594f97fb4102b5ccdfede10877a575c/data/marts/fact_orders.csv\"), [Delimiter=\",\", Encoding=65001, QuoteStyle=QuoteStyle.Csv]),",
+                "    Headers = Table.PromoteHeaders(Source, [PromoteAllScalars=true]),",
+                "    Selected = Table.SelectColumns(Headers, {\"order_id\", \"order_month\", \"customer_id\", \"category_id\", \"region\", \"channel\", \"revenue\", \"profit\"}),",
+                "    Typed = Table.TransformColumnTypes(Selected, {{\"order_id\", type text}, {\"order_month\", type text}, {\"customer_id\", type text}, {\"category_id\", type text}, {\"region\", type text}, {\"channel\", type text}, {\"revenue\", Currency.Type}, {\"profit\", Currency.Type}}, \"en-US\")",
+                "in",
+                "    Typed"
+              ]
+            }
+          }
+        ],
+        "measures": [
+          {
+            "name": "Sales",
+            "expression": "SUM(Orders[revenue])",
+            "formatString": "$#,0.00"
+          },
+          {
+            "name": "Gross Profit",
+            "expression": "SUM(Orders[profit])",
+            "formatString": "$#,0.00"
+          },
+          {
+            "name": "Gross Margin",
+            "expression": "DIVIDE([Gross Profit], [Sales])",
+            "formatString": "0.00%"
+          },
+          {
+            "name": "Order Count",
+            "expression": "DISTINCTCOUNT(Orders[order_id])",
+            "formatString": "#,0"
+          },
+          {
+            "name": "Average Order",
+            "expression": "DIVIDE([Sales], [Order Count])",
+            "formatString": "$#,0.00"
+          },
+          {
+            "name": "Margin Gap pp",
+            "expression": "100 * ([Gross Margin] - CALCULATE([Gross Margin], REMOVEFILTERS(Orders[region])))",
+            "formatString": "+0.00;-0.00;0.00"
+          }
+        ]
+      },
+      {
+        "name": "Customers",
+        "columns": [
+          {
+            "name": "customer_id",
+            "sourceColumn": "customer_id",
+            "dataType": "string",
+            "summarizeBy": "none",
+            "isHidden": true
+          },
+          {
+            "name": "segment",
+            "sourceColumn": "segment",
+            "dataType": "string",
+            "summarizeBy": "none",
+            "isHidden": false
+          }
+        ],
+        "partitions": [
+          {
+            "name": "Customers",
+            "mode": "import",
+            "source": {
+              "type": "m",
+              "expression": [
+                "let",
+                "    Source = Csv.Document(Web.Contents(\"https://raw.githubusercontent.com/efazHossain/retail-growth-analytics/1f1cc550b594f97fb4102b5ccdfede10877a575c/data/marts/dim_customers.csv\"), [Delimiter=\",\", Encoding=65001, QuoteStyle=QuoteStyle.Csv]),",
+                "    Headers = Table.PromoteHeaders(Source, [PromoteAllScalars=true]),",
+                "    Selected = Table.SelectColumns(Headers, {\"customer_id\", \"segment\"}),",
+                "    Typed = Table.TransformColumnTypes(Selected, {{\"customer_id\", type text}, {\"segment\", type text}}, \"en-US\")",
+                "in",
+                "    Typed"
+              ]
+            }
+          }
+        ]
+      },
+      {
+        "name": "Categories",
+        "columns": [
+          {
+            "name": "category_id",
+            "sourceColumn": "category_id",
+            "dataType": "string",
+            "summarizeBy": "none",
+            "isHidden": true
+          },
+          {
+            "name": "category",
+            "sourceColumn": "category",
+            "dataType": "string",
+            "summarizeBy": "none",
+            "isHidden": false
+          }
+        ],
+        "partitions": [
+          {
+            "name": "Categories",
+            "mode": "import",
+            "source": {
+              "type": "m",
+              "expression": [
+                "let",
+                "    Source = Csv.Document(Web.Contents(\"https://raw.githubusercontent.com/efazHossain/retail-growth-analytics/1f1cc550b594f97fb4102b5ccdfede10877a575c/data/marts/dim_categories.csv\"), [Delimiter=\",\", Encoding=65001, QuoteStyle=QuoteStyle.Csv]),",
+                "    Headers = Table.PromoteHeaders(Source, [PromoteAllScalars=true]),",
+                "    Selected = Table.SelectColumns(Headers, {\"category_id\", \"category\"}),",
+                "    Typed = Table.TransformColumnTypes(Selected, {{\"category_id\", type text}, {\"category\", type text}}, \"en-US\")",
+                "in",
+                "    Typed"
+              ]
+            }
+          }
+        ]
+      }
+    ],
+    "relationships": [
+      {
+        "name": "Orders_Customers",
+        "fromTable": "Orders",
+        "fromColumn": "customer_id",
+        "toTable": "Customers",
+        "toColumn": "customer_id",
+        "fromCardinality": "many",
+        "toCardinality": "one",
+        "crossFilteringBehavior": "oneDirection"
+      },
+      {
+        "name": "Orders_Categories",
+        "fromTable": "Orders",
+        "fromColumn": "category_id",
+        "toTable": "Categories",
+        "toColumn": "category_id",
+        "fromCardinality": "many",
+        "toCardinality": "one",
+        "crossFilteringBehavior": "oneDirection"
+      }
+    ]
+  }
+}
